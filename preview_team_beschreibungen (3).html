@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5865F2">
+<meta name="description" content="Gelsenkirchen Netzwerk I ERLC – Deine Roleplay-Community auf Discord.">
+<title>Gelsenkirchen Netzwerk I ERLC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Segoe UI,Arial,sans-serif;color:#fff;background:#070914;overflow-x:hidden;
+  line-height:1.6
+}
+a{text-decoration:none;color:inherit}
+#particles{position:fixed;inset:0;z-index:-3;background:
+ radial-gradient(circle at 20% 20%,rgba(88,101,242,.18),transparent 30%),
+ radial-gradient(circle at 80% 70%,rgba(0,180,255,.12),transparent 28%),
+ #070914}
+#particles span{position:absolute;width:3px;height:3px;background:#8ea1ff;border-radius:50%;opacity:.65;animation:float linear infinite}
+@keyframes float{from{transform:translateY(105vh);opacity:0}20%{opacity:.7}90%{opacity:.7}to{transform:translateY(-10vh);opacity:0}}
+nav{
+ position:fixed;top:0;left:0;right:0;z-index:10;backdrop-filter:blur(14px);
+ background:rgba(7,9,20,.72);border-bottom:1px solid rgba(255,255,255,.08)
+}
+.nav-inner{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:.5px;font-size:19px}.logo span{color:#7289da}
+.navlinks{display:flex;gap:24px;color:#cfd3ff;font-size:14px}.navlinks a:hover{color:#fff}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;
+ background:#5865f2;font-weight:800;box-shadow:0 10px 30px rgba(88,101,242,.25);
+ transition:.25s;border:1px solid rgba(255,255,255,.1)
+}
+.btn:hover{transform:translateY(-3px);background:#6d78ff;box-shadow:0 15px 35px rgba(88,101,242,.4)}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 20px 70px}
+.badge{display:inline-block;padding:7px 13px;border:1px solid rgba(114,137,218,.35);background:rgba(88,101,242,.1);border-radius:999px;color:#aeb8ff;font-size:13px;margin-bottom:20px}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-3px}
+.gradient{background:linear-gradient(90deg,#fff,#9da9ff,#62d8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:22px auto 30px;color:#aeb5ca;font-size:18px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn.secondary{background:rgba(255,255,255,.06);box-shadow:none}
+section{max-width:1150px;margin:auto;padding:90px 22px}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:38px}.section-title p{color:#8f96ad;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ padding:25px;border-radius:18px;background:rgba(16,20,39,.72);border:1px solid rgba(255,255,255,.08);
+ backdrop-filter:blur(12px);transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(114,137,218,.45);box-shadow:0 15px 45px rgba(0,0,0,.25)}
+.icon{font-size:30px;margin-bottom:12px}.card h3{margin-bottom:7px}.card p{color:#929ab1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat{text-align:center;padding:25px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.stat strong{display:block;font-size:32px}.stat span{color:#8f96ad;font-size:13px}
+.team{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;user-select:none}
+.team:after{content:'↗';margin-left:auto;color:#8f9aff;font-size:18px;transition:.25s}
+.team:hover:after{transform:translate(3px,-3px);color:#fff}
+.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5865f2,#4dcfff);font-weight:900;flex:none}
+.team-count{margin-top:4px;color:#8f96ad;font-size:12px}
+.team-description{margin-top:7px;color:#aeb5ca;font-size:13px;line-height:1.45;max-width:430px}
+.team:hover .team-description{color:#cfd3ff}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-box{width:min(620px,100%);max-height:85vh;overflow:auto;padding:28px;border-radius:22px;background:#101427;border:1px solid rgba(114,137,218,.35);box-shadow:0 25px 80px rgba(0,0,0,.5);position:relative}
+.modal-close{position:absolute;right:18px;top:14px;border:0;background:rgba(255,255,255,.07);color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:20px}
+.modal-box h3{font-size:28px;margin-bottom:5px}.modal-role{color:#8f9aff;margin-bottom:20px}
+.task-list{list-style:none;display:grid;gap:10px}.task-list li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.045);color:#cdd2e8}
+.task-list li:before{content:'✓';color:#7f8cff;font-weight:900;margin-right:10px}
+.team-members{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.team-members small{color:#8f96ad}
+.update-status{font-size:11px;color:#7f8cff;margin-top:5px}
+.role{font-size:13px;color:#8f9aff}.rules{counter-reset:r}.rule{display:flex;gap:16px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.07)}.rule:before{counter-increment:r;content:counter(r);min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#5865f2;font-weight:800}
+.cta{padding:60px 25px;text-align:center;border-radius:25px;background:linear-gradient(135deg,rgba(88,101,242,.22),rgba(0,180,255,.08));border:1px solid rgba(114,137,218,.25)}
+footer{padding:35px 20px;text-align:center;color:#737b91;border-top:1px solid rgba(255,255,255,.07);font-size:13px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){
+ .navlinks{display:none}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ h1{letter-spacing:-2px}.hero p{font-size:16px}
+}
+@media(max-width:520px){
+ section{padding:65px 16px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+ .stat strong{font-size:26px}.btn{width:100%}.actions{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<nav>
+ <div class="nav-inner">
+  <a class="logo" href="#">🏙️ Gelsenkirchen <span>Netzwerk</span></a>
+  <div class="navlinks">
+   <a href="#features">Features</a><a href="#team">Team</a><a href="#stats">Statistiken</a><a href="#regeln">Regeln</a>
+  </div>
+  <a class="btn" href="https://discord.gg/WgEutY9Jr" target="_blank" rel="noopener">💬 Discord</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="reveal">
+  <div class="badge">🟢 Gelsenkirchen Netzwerk I ERLC • Discord Community</div>
+  <h1>Willkommen bei<br><span class="gradient">Gelsenkirchen Netzwerk</span></h1>
+  <p>Deine Community für spannendes Gelsenkirchen ERLC Roleplay, aktive Events und gemeinsames Gaming. Werde Teil unseres Netzwerks!</p>
+  <div class="actions">
+   <a class="btn" href="https://discord.gg/WgEutY9Jr" target="_blank" rel="noopener">🚀 Jetzt beitreten</a>
+   <a class="btn secondary" href="#features">🎮 Server entdecken</a>
+  </div>
+ </div>
+</header>
+
+<section id="stats" class="reveal">
+ <div class="section-title"><h2>📊 Unser Netzwerk</h2><p>Ein paar Zahlen rund um unsere Community</p></div>
+ <div class="stats">
+  <div class="stat"><strong id="members">44</strong><span>Mitglieder</span><div id="memberStatus" class="update-status">Wird automatisch aktualisiert</div></div>
+  <div class="stat"><strong>🟢</strong><span>Aktive Community</span></div>
+  <div class="stat"><strong>24/7</strong><span>Community erreichbar</span></div>
+  <div class="stat"><strong>🇩🇪</strong><span>Gelsenkirchen ERLC Roleplay</span></div>
+ </div>
+</section>
+
+<section id="features" class="reveal">
+ <div class="section-title"><h2>🎮 Server-Features</h2><p>Das erwartet dich bei Gelsenkirchen Netzwerk</p></div>
+ <div class="grid">
+  <div class="card"><div class="icon">🚓</div><h3>Roleplay</h3><p>Realistisches und abwechslungsreiches Gelsenkirchen ERLC Roleplay mit verschiedenen Möglichkeiten.</p></div>
+  <div class="card"><div class="icon">💬</div><h3>Aktive Community</h3><p>Triff neue Leute, spiele gemeinsam und tausche dich mit der Community aus.</p></div>
+  <div class="card"><div class="icon">🏆</div><h3>Events</h3><p>Regelmäßige Community-Aktionen, Events und besondere Veranstaltungen.</p></div>
+  <div class="card"><div class="icon">🛡️</div><h3>Moderation</h3><p>Ein engagiertes Team sorgt für Ordnung und ein angenehmes Miteinander.</p></div>
+  <div class="card"><div class="icon">🎁</div><h3>Giveaways</h3><p>Halte Ausschau nach Aktionen und Giveaways direkt auf unserem Discord.</p></div>
+  <div class="card"><div class="icon">🌆</div><h3>Hamburg</h3><p>Gelsenkirchen steht im Mittelpunkt – entdecke unsere Community und ihre Roleplay-Welt.</p></div>
+ </div>
+</section>
+
+<section id="team" class="reveal">
+ <div class="section-title"><h2>👮 Team / Staff</h2><p>Unser Team kümmert sich um die Community</p></div>
+ <div class="grid">
+  <div class="card team"><div class="avatar">👑</div><div><h3>Serverleitung</h3><div class="role">Management</div></div></div>
+  <div class="card team"><div class="avatar">🛡️</div><div><h3>Administration</h3><div class="role">Administration</div></div></div>
+  <div class="card team"><div class="avatar">🔨</div><div><h3>Moderation</h3><div class="role">Moderation</div></div></div>
+  <div class="card team"><div class="avatar">🎧</div><div><h3>Support</h3><div class="role">Community Support</div></div></div>
+  <div class="card team"><div class="avatar">🎮</div><div><h3>Event-Team</h3><div class="role">Events & Aktionen</div></div></div>
+  <div class="card team"><div class="avatar">🤝</div><div><h3>Community-Team</h3><div class="role">Community Management</div></div></div>
+ </div>
+</section>
+
+
+<div id="teamModal" class="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Schließen">×</button>
+    <h3 id="modalTitle">Team</h3>
+    <div id="modalRole" class="modal-role"></div>
+    <ul id="modalTasks" class="task-list"></ul>
+    <div class="team-members">
+      <b>Mitglieder</b>
+      <div><small id="modalMembers">Die aktuelle Team-Zuordnung kann hier eingetragen bzw. über eine Discord-Bot-Schnittstelle geladen werden.</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="regeln" class="reveal">
+ <div class="section-title"><h2>📜 Regeln</h2><p>Für ein faires und angenehmes Miteinander</p></div>
+ <div class="card rules">
+  <div class="rule"><div><b>Respekt</b><p>Behandle andere Mitglieder respektvoll.</p></div></div>
+  <div class="rule"><div><b>Kein Spam</b><p>Vermeide Spam, Flooding und unnötige Nachrichten.</p></div></div>
+  <div class="rule"><div><b>Keine Beleidigungen</b><p>Beleidigungen, Mobbing und Provokationen sind nicht erwünscht.</p></div></div>
+  <div class="rule"><div><b>Keine Werbung</b><p>Werbung für andere Server oder Projekte nur mit Erlaubnis des Teams.</p></div></div>
+  <div class="rule"><div><b>Fair Play</b><p>Cheating, Exploits und das absichtliche Ausnutzen von Fehlern sind verboten.</p></div></div>
+  <div class="rule"><div><b>Discord-Regeln</b><p>Die Discord-Nutzungsbedingungen und Richtlinien sind einzuhalten.</p></div></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="cta">
+  <h2>🚀 Bereit für Gelsenkirchen ERLC Roleplay?</h2>
+  <p style="color:#aeb5ca;margin:10px 0 25px">Komm auf unseren Discord und werde Teil von Gelsenkirchen Netzwerk.</p>
+  <a class="btn" href="https://discord.gg/WgEutY9Jr" target="_blank" rel="noopener">💬 Jetzt Discord beitreten</a>
+ </div>
+</section>
+
+<footer>© 2026 Gelsenkirchen Netzwerk I ERLC • Alle Rechte vorbehalten.</footer>
+
+<script>
+const p=document.getElementById('particles');
+for(let i=0;i<65;i++){
+ const s=document.createElement('span');
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDuration=(7+Math.random()*13)+'s';
+ s.style.animationDelay=(-Math.random()*18)+'s';
+ s.style.width=s.style.height=(1+Math.random()*3)+'px';
+ p.appendChild(s);
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+
+// Team-Aufgaben / klickbare Staff-Karten
+const teamData = {
+  serverleitung:{
+    title:"👑 Serverleitung",
+    role:"Management",
+    tasks:[
+      "Leitet und organisiert die gesamte Community",
+      "Trifft wichtige Entscheidungen für den Server",
+      "Plant die Weiterentwicklung des Servers",
+      "Koordiniert die einzelnen Team-Bereiche",
+      "Überwacht die Arbeit des gesamten Staff-Teams"
+    ]
+  },
+  administration:{
+    title:"🛡️ Administration",
+    role:"Administration",
+    tasks:[
+      "Verwaltet den Discord-Server und die internen Bereiche",
+      "Kümmert sich um Rollen und Berechtigungen",
+      "Unterstützt die Serverleitung bei organisatorischen Aufgaben",
+      "Bearbeitet interne Anliegen und Probleme",
+      "Achtet auf einen geregelten Ablauf im Server"
+    ]
+  },
+  moderation:{
+    title:"🔨 Moderation",
+    role:"Moderation",
+    tasks:[
+      "Achtet auf die Einhaltung der Serverregeln",
+      "Bearbeitet Regelverstöße",
+      "Greift bei Streitigkeiten und Konflikten ein",
+      "Verwarnt oder sanktioniert Mitglieder bei Verstößen",
+      "Sorgt für ein faires und angenehmes Miteinander"
+    ]
+  },
+  support:{
+    title:"🎧 Support",
+    role:"Community Support",
+    tasks:[
+      "Beantwortet Fragen und Anliegen der Mitglieder",
+      "Hilft bei Problemen auf dem Server",
+      "Bearbeitet Support-Tickets",
+      "Unterstützt neue Mitglieder bei Fragen",
+      "Leitet komplexe Anliegen an die zuständigen Teams weiter"
+    ]
+  },
+  events:{
+    title:"🎮 Event-Team",
+    role:"Events & Aktionen",
+    tasks:[
+      "Plant und organisiert Community-Events",
+      "Plant besondere Aktionen und Veranstaltungen",
+      "Betreut die Teilnehmer während der Events",
+      "Erstellt neue Event-Ideen",
+      "Sorgt für abwechslungsreiche Aktivitäten in der Community"
+    ]
+  },
+  community:{
+    title:"🤝 Community-Team",
+    role:"Community Management",
+    tasks:[
+      "Kümmert sich um die Aktivität und Stimmung der Community",
+      "Fördert den Kontakt zwischen den Mitgliedern",
+      "Sammelt Feedback und Verbesserungsvorschläge",
+      "Unterstützt bei Community-Projekten",
+      "Hilft dabei, neue Mitglieder in die Community einzubinden"
+    ]
+  }
+}
+
+const modal = document.getElementById("teamModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalRole = document.getElementById("modalRole");
+const modalTasks = document.getElementById("modalTasks");
+const modalClose = document.getElementById("modalClose");
+
+function openTeam(key){
+  const t=teamData[key]; if(!t) return;
+  modalTitle.textContent=t.title;
+  modalRole.textContent=t.role;
+  modalTasks.innerHTML=t.tasks.map(x=>`<li>${x}</li>`).join("");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+}
+function closeTeam(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+}
+document.querySelectorAll("[data-team]").forEach(card=>{
+  card.addEventListener("click",()=>openTeam(card.dataset.team));
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ") {e.preventDefault();openTeam(card.dataset.team)}});
+});
+modalClose.addEventListener("click",closeTeam);
+modal.addEventListener("click",e=>{if(e.target===modal)closeTeam()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTeam()});
+
+// Automatische Mitgliederzahl über die öffentliche Discord-Invite-API.
+// Falls die API nicht erreichbar ist, bleibt der zuletzt eingetragene Wert (44) stehen.
+async function updateMemberCount(){
+  const el=document.getElementById("members");
+  const status=document.getElementById("memberStatus");
+  try{
+    const res=await fetch("https://discord.com/api/v10/invites/WgEutY9Jr?with_counts=true",{cache:"no-store"});
+    if(!res.ok) throw new Error("Discord API");
+    const data=await res.json();
+    if(typeof data.approximate_member_count==="number"){
+      el.textContent=data.approximate_member_count.toLocaleString("de-DE");
+      status.textContent="Live von Discord • zuletzt aktualisiert: "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+    }
+  }catch(e){
+    status.textContent="Automatische Aktualisierung aktiv • Offline-Fallback: 44";
+  }
+}
+updateMemberCount();
+setInterval(updateMemberCount,60000);
+
+</script>
+</body>
+</html>
